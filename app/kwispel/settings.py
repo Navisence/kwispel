@@ -84,7 +84,9 @@ CHANNEL_LAYERS = {
     "default": {
         "BACKEND": "channels_redis.core.RedisChannelLayer",
         "CONFIG": {
-            "hosts": [("redis", 6379)],
+            # socket_timeout must exceed channels_redis' 5 s BZPOPMIN timeout;
+            # redis-py >= 8 defaults it to 5 s, causing spurious TimeoutErrors.
+            "hosts": [{"address": "redis://redis:6379", "socket_timeout": 10}],
         },
     },
 }
