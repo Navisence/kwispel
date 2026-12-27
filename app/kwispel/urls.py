@@ -22,7 +22,7 @@ from kwis import views as kwis_views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('accounts/login/', auth_views.LoginView.as_view(template_name='admin/login.html')),
+    path('accounts/login/', auth_views.LoginView.as_view(template_name='admin/login.html'), name='login'),
     path('kwis/', include('kwis.urls')),  # Include the URLs from the kwis app
-    path('', kwis_views.ranking, name='ranking'),
+    path('', kwis_views.home, name='home'),
 ]

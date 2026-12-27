@@ -151,6 +151,9 @@ STATICFILES_DIRS = []
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+# Authentication settings
+LOGIN_REDIRECT_URL = 'index'
+
 # Cache settings
 # https://docs.djangoproject.com/en/5.2/topics/cache/
 CACHES = {
