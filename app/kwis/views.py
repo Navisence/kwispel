@@ -89,6 +89,15 @@ def dynamic_rotation(nbObjects):
 
 
 #   Initial views contain overviews only
+def home(request):
+    """
+    Redirect authenticated users to the jury overview, otherwise show the ranking.
+    """
+    if request.user.is_authenticated:
+        return HttpResponseRedirect(reverse('index'))
+    return ranking(request)
+
+
 def index(request):
     """
     List all teams and all rounds. This is the main jury view from where to add scores.

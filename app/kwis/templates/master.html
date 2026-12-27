@@ -19,7 +19,7 @@
 </head>
 
 <body>
-    {% if request.resolver_match.url_name == 'ranking' %}
+    {% if request.resolver_match.url_name == 'ranking' or request.resolver_match.url_name == 'home' %}
     <div class="uk-container uk-container-small">
     {% else %}
     <div class="uk-container uk-margin-top uk-margin-bottom">
@@ -35,17 +35,17 @@
             <div class="uk-float-left">
                 {% translate "Links:" %}
                 {% if request.resolver_match.url_name != 'index' %}
-                <a href="{% url 'index' %}">{% translate "Index" %}</a>,
+                <a href="{% url 'index' %}">{% translate "Index" %}</a>{% if request.resolver_match.url_name != 'ranking' and request.resolver_match.url_name != 'home' %},{% elif user.is_staff or not user.is_authenticated %},{% endif %}
                 {% endif %}
 
-                {% if request.resolver_match.url_name != 'ranking' %}
-                <a href="{% url 'ranking' %}">{% translate "Ranking" %}</a>,
+                {% if request.resolver_match.url_name != 'ranking' and request.resolver_match.url_name != 'home' %}
+                <a href="{% url 'ranking' %}">{% translate "Ranking" %}</a>{% if user.is_staff or not user.is_authenticated %},{% endif %}
                 {% endif %}
 
                 {% if user.is_staff %}
                 <a href="{% url 'admin:index' %}">{% translate "Admin" %}</a>
-                {% else %}
-                <a href="{% url 'admin:login' %}">{% translate "Login" %}</a>
+                {% elif not user.is_authenticated %}
+                <a href="{% url 'login' %}">{% translate "Login" %}</a>
                 {% endif %}
             </div>
         </div> <!-- uk-clearfix -->
